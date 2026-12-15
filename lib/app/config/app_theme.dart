@@ -6,12 +6,12 @@ class AppTheme {
     useMaterial3: true,
     brightness: Brightness.dark,
 
-    scaffoldBackgroundColor: const Color(0xFF0B1220),
+    scaffoldBackgroundColor: const Color(0xFF020E79),
 
     colorScheme: ColorScheme.fromSeed(
       seedColor: const Color(0xFF14B8A6),
       brightness: Brightness.dark,
-      surface: const Color(0xFF151F30),
+      surface: const Color(0xFF374B6C),
     ),
 
     appBarTheme: const AppBarTheme(
@@ -22,7 +22,7 @@ class AppTheme {
     ),
 
     cardTheme: CardThemeData(
-      color: const Color(0xFF151F30),
+      color: const Color(0xFF194849),
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
