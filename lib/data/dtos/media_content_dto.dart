@@ -48,8 +48,8 @@ class MediaContentDto {
       releaseDate: DateTime.parse(releaseDate),
       platform: platform,
       type: switch (type) {
-        'P' => MediaType.MOVIE,
-        'S' => MediaType.SERIES,
+        'P' => MediaType.movie,
+        'S' => MediaType.series,
         _ => throw ArgumentError('Tipo de contenido desconocido: $type'),
       },
       durationMinutes: durationMinutes,
