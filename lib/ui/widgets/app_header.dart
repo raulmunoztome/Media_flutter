@@ -25,13 +25,6 @@ class AppHeader extends StatelessWidget {
 
         const SizedBox(height: 8),
 
-        Text(
-          'TU UNIVERSO AUDIOVISUAL',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            letterSpacing: 2,
-          ),
-          textAlign: TextAlign.center,
-        ),
       ],
     );
   }

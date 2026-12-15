@@ -62,100 +62,103 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 700),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // Presentación
-                  _buildSection(
-                    child: Column(
-                      children: [
-                        const AppHeader(),
-                        const SizedBox(height: 24),
-                        Text(
-                          'Tu colección. Tu historia.',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'Todo tu entretenimiento en un mismo lugar.',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF0B1220),
+              Color(0xFF172A42),
+              Color(0xFF0B1220),
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 700),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // Presentación
+                    _buildSection(
+                      child: Column(
+                        children: [
+                          const AppHeader(),
+                          const SizedBox(height: 24),
+                          const SizedBox(height: 10),
+                        ],
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
-                  // Estadísticas
-                  _buildSection(
-                    child: Column(
-                      children: [
-                        Text(
-                          'Resumen de tu biblioteca',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 24),
-                        CollectionStats(
-                          movies: movieCount,
-                          series: seriesCount,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  // Colección y filtros
-                  _buildSection(
-                    child: Column(
-                      children: [
-                        Text(
-                          'Explorar colección',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 24),
-                        MediaFilters(
-                          selectedFilter: selectedFilter,
-                          onFilterChanged: (filter) {
-                            setState(() {
-                              selectedFilter = filter;
-                            });
-                          },
-                        ),
-                        const SizedBox(height: 28),
-                        const Divider(
-                          color: Color(0xFF334155),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Tus contenidos',
-                          style: Theme.of(context).textTheme.titleLarge,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        if (filteredMedia.isEmpty)
-                          const Text(
-                            'No hay contenidos para mostrar.',
+                    // Estadísticas
+                    _buildSection(
+                      child: Column(
+                        children: [
+                          Text(
+                            'Resumen de tu biblioteca',
+                            style: Theme.of(context).textTheme.headlineMedium,
                             textAlign: TextAlign.center,
-                          )
-                        else
-                          ...filteredMedia.map(
-                                (media) => MediaCard(media: media),
                           ),
-                      ],
+                          const SizedBox(height: 24),
+                          CollectionStats(
+                            movies: movieCount,
+                            series: seriesCount,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+
+                    const SizedBox(height: 20),
+
+                    // Colección y filtros
+                    _buildSection(
+                      child: Column(
+                        children: [
+                          Text(
+                            'Explorar colección',
+                            style: Theme.of(context).textTheme.headlineMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 24),
+                          MediaFilters(
+                            selectedFilter: selectedFilter,
+                            onFilterChanged: (filter) {
+                              setState(() {
+                                selectedFilter = filter;
+                              });
+                            },
+                          ),
+                          const SizedBox(height: 28),
+                          const Divider(
+                            color: Color(0xFF334155),
+                          ),
+                          const SizedBox(height: 20),
+                          Text(
+                            'Tus contenidos',
+                            style: Theme.of(context).textTheme.titleLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          if (filteredMedia.isEmpty)
+                            const Text(
+                              'No hay contenidos para mostrar.',
+                              textAlign: TextAlign.center,
+                            )
+                          else
+                            ...filteredMedia.map(
+                                  (media) => MediaCard(media: media),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
